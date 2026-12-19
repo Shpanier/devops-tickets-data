@@ -5,8 +5,8 @@ stages:
     deps:
     - path: data/sales.csv
       hash: md5
-      md5: f64b69c8a415d5fb44005aed1c2dfe3a
-      size: 854816
+      md5: b8c22f0ddc05d190807e16048c198ccd
+      size: 903872
     - path: src/prepare.py
       hash: md5
       md5: 019cc90004b64f78e307f71074bbad04
@@ -22,8 +22,8 @@ stages:
     outs:
     - path: model/noshow.json
       hash: md5
-      md5: f75b6afdf2d377b5d9b8a7bae90b97fe
-      size: 427
+      md5: 8d9b1d1cfbdb0565c7573dc46a11c1c2
+      size: 429
   evaluate:
     cmd: python src/evaluate.py
     deps:
@@ -37,8 +37,8 @@ stages:
       size: 86414
     - path: model/noshow.json
       hash: md5
-      md5: f75b6afdf2d377b5d9b8a7bae90b97fe
-      size: 427
+      md5: 8d9b1d1cfbdb0565c7573dc46a11c1c2
+      size: 429
     - path: src/evaluate.py
       hash: md5
       md5: 2d049b581b8eacd4ca7d675c91b7e035
@@ -50,5 +50,5 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: e372ab48685fb6322b3569f925ee6bfa
+      md5: f42ae97b0dede6d8c1511e00a3364d4f
       size: 56
