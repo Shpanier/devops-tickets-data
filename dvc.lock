@@ -1,0 +1,54 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/sales.csv
+      hash: md5
+      md5: f64b69c8a415d5fb44005aed1c2dfe3a
+      size: 854816
+    - path: src/prepare.py
+      hash: md5
+      md5: 019cc90004b64f78e307f71074bbad04
+      size: 880
+    - path: src/train.py
+      hash: md5
+      md5: dbdc2a63eaaf073603281fe6ebde9016
+      size: 2906
+    params:
+      params.yaml:
+        train.alpha: 1.0
+        train.seed: 7
+    outs:
+    - path: model/noshow.json
+      hash: md5
+      md5: f75b6afdf2d377b5d9b8a7bae90b97fe
+      size: 427
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: app/tomorrow.csv
+      hash: md5
+      md5: 11dec2094b8538d478e0dd8f8ab7563a
+      size: 21805
+    - path: data/holdout.csv
+      hash: md5
+      md5: 5dd09806a649c7e926c314fbc1e98fbd
+      size: 86414
+    - path: model/noshow.json
+      hash: md5
+      md5: f75b6afdf2d377b5d9b8a7bae90b97fe
+      size: 427
+    - path: src/evaluate.py
+      hash: md5
+      md5: 2d049b581b8eacd4ca7d675c91b7e035
+      size: 1250
+    - path: src/prepare.py
+      hash: md5
+      md5: 019cc90004b64f78e307f71074bbad04
+      size: 880
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: e372ab48685fb6322b3569f925ee6bfa
+      size: 56
