@@ -1,0 +1,36 @@
+# The pipeline of the no-show forecast: three stages. Every stage says what it runs (cmd), what it reads (deps)
+# and what it writes (outs, metrics). Where <...> is written: replace it, as the exercise explains.
+# DVC reads only a file named dvc.yaml: this draft becomes the pipeline when it is renamed.
+stages:
+  validate:
+    cmd: python src/validate.py
+    deps:
+      - src/validate.py
+      - src/prepare.py
+      - data/sales.csv
+    metrics:
+      - reports/data_profile.json:
+          cache: false
+  train:
+    cmd: python src/train.py
+    deps:
+      - <...>    # 1
+      - <...>    # 2
+      - <...>    # 3
+      - <...>    # 4
+    params:
+      - train.seed
+      - train.alpha
+    outs:
+      - <...>    # 5
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - src/prepare.py
+      - model/noshow.json
+      - data/holdout.csv
+      - app/tomorrow.csv
+    metrics:
+      - metrics.json:
+          cache: false

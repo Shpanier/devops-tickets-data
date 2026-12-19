@@ -1,0 +1,3 @@
+#!/bin/sh
+# The measuring command. ./probe with no arguments explains it.
+exec python3 "$(dirname "$0")/probe.d/probe.py" "$@"

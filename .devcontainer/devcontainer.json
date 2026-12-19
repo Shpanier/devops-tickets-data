@@ -1,0 +1,42 @@
+{
+  "name": "box office: what data was this trained on?",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24"
+    },
+    "ghcr.io/devcontainers/features/sshd:1": {}
+  },
+  "containerEnv": {
+    "MLFLOW_TRACKING_URI": "sqlite:////workspaces/team/mlflow.db",
+    "MLFLOW_SERVER_ALLOWED_HOSTS": "*.app.github.dev,localhost:*,127.0.0.1:*",
+    "MLFLOW_SERVER_CORS_ALLOWED_ORIGINS": "https://*.app.github.dev",
+    "MLFLOW_DISABLE_TELEMETRY": "true",
+    "DO_NOT_TRACK": "true",
+    "DVC_NO_ANALYTICS": "1"
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "forwardPorts": [
+    3000,
+    5000
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "the box office"
+    },
+    "5000": {
+      "label": "MLflow"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "github.copilot.enable": {
+          "*": false
+        },
+        "github.copilot.chat.enabled": false,
+        "chat.disableAIFeatures": true
+      }
+    }
+  }
+}

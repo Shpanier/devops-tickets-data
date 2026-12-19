@@ -1,0 +1,3 @@
+train:
+  seed: 7        # how the season is split into training and validation
+  alpha: 1.0     # regularization strength: higher is a simpler model
