@@ -1,0 +1,23 @@
+stages:
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - src/prepare.py
+      - data/sales.csv
+    params:
+      - train.seed
+      - train.alpha
+    outs:
+      - model/noshow.json
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - src/prepare.py
+      - model/noshow.json
+      - data/holdout.csv
+      - app/tomorrow.csv
+    metrics:
+      - metrics.json:
+          cache: false

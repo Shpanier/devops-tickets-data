@@ -1,0 +1,6 @@
+office.env
+node_modules/
+__pycache__/
+mlruns/
+mlflow.db
+.DS_Store

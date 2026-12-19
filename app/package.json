@@ -1,0 +1,10 @@
+{
+  "name": "tickets",
+  "version": "3.0.0",
+  "private": true,
+  "description": "A box office that sells tickets to one concert, with a no-show forecast for tomorrow's show",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node --env-file=../office.env server.js"
+  }
+}
