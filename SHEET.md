@@ -47,10 +47,11 @@
 |---|---|
 | ‏`git status --short` | מה השתנה מאז ה־commit האחרון: ‏`A` נוסף, ‏`M` שונה, ‏`D` נמחק, ‏`??` חדש ש־Git לא עוקב אחריו |
 | ‏`git add -A` | מוסיף לשמירה הבאה את כל הקבצים ששונו |
+| ‏`git add <file>` | מוסיף לשמירה הבאה רק את הקובץ הזה. למשל `git add README.md` |
 | ‏`git commit -m "<message>"` | שומר commit עם הודעה, מכל מה שנוסף עם `git add`. למשל `git commit -m "fix typo"` |
 | ‏`git log --oneline`, ‏`git log --oneline -<n>` | ה־commits, שורה לכל אחד: המספר המקוצר שלו וההודעה. ‏`-<n>`: רק n האחרונים |
 | ‏`git rm --cached <file>` | ‏Git מפסיק לעקוב אחרי הקובץ. הקובץ עצמו נשאר בתיקייה |
-| ‏`git checkout <file>` | מחזיר קובץ לגרסה שלו ב־commit האחרון, ומבטל את השינויים בו שלא נשמרו |
+| ‏`git checkout HEAD <file>` | מחזיר קובץ לגרסה שלו ב־commit האחרון (`HEAD`), גם בתיקייה וגם במה שמחכה ל־commit, ומבטל את השינויים בו שלא נשמרו |
 | ‏`git branch -a` | ה־branches: שלכם, ושל GitHub (`remotes/origin/...`) |
 | ‏`git switch <branch>` | עובר ל־branch אחר: הקבצים בתיקייה מתחלפים לגרסה שלו |
 | ‏`git checkout <commit>` | מביא לתיקייה את הקבצים של commit ישן. ‏Git כותב `detached HEAD`: אתם על commit, ולא על branch |
@@ -62,8 +63,9 @@
 | פקודה | מה היא עושה, והארגומנטים |
 |---|---|
 | ‏`dvc init` | מתחיל DVC ב־repository: יוצר את התיקייה `.dvc`, עם קובץ ההגדרות שלה |
-| ‏`dvc add <file>` | ‏DVC מתחיל לעקוב אחרי הקובץ, או שומר גרסה חדשה שלו: מעתיק אותו למטמון (`.dvc/cache`), כותב את המצביע `<file>.dvc`, ומוסיף את הקובץ ל־`.gitignore`. למשל `dvc add images.zip` |
-| ‏`dvc remote add -d <name> <url>` | אחסון משותף בשם `<name>`. ‏`-d`: ברירת המחדל של push ו־pull. ‏`<url>` הוא תיקייה, או כתובת כמו `s3://bucket/path`. נכתב ב־`.dvc/config` |
+| ‏`dvc config core.autostage true` | מפעיל את autostage: מעכשיו DVC מריץ `git add` בעצמו על הקבצים שהוא כותב כש־`dvc add` ו־`dvc repro` רצים: מצביעים, ‏`.gitignore` ו־`dvc.lock`. שינויים בהגדרות של DVC, כמו remote, הוא לא מוסיף. ההגדרה נכתבת ב־`.dvc/config` |
+| ‏`dvc add <file>` | ‏DVC מתחיל לעקוב אחרי הקובץ, או שומר גרסה חדשה שלו: מעתיק אותו למטמון (`.dvc/cache`), כותב את המצביע `<file>.dvc`, ומוסיף את הקובץ ל־`.gitignore`. עם autostage, הוא גם מריץ `git add` על המצביע ועל ה־`.gitignore`. למשל `dvc add images.zip` |
+| ‏`dvc remote add -d <name> <url>` | אחסון משותף בשם `<name>`. ‏`-d`: ברירת המחדל של push ו־pull. ‏`-f`: מחליף remote קיים באותו שם. ‏`<url>` הוא תיקייה, או כתובת כמו `s3://bucket/path`. נכתב ב־`.dvc/config` |
 | ‏`dvc push` | מעתיק ל־remote את מה שבמטמון ועוד לא נמצא שם |
 | ‏`dvc pull` | מביא מה־remote את מה שחסר במטמון, ושם בתיקייה את הגרסאות שהמצביעים אומרים: ‏`dvc fetch`, ואחריו `dvc checkout` |
 | ‏`dvc checkout` | שם בתיקייה את הגרסאות שהמצביעים אומרים, מהמטמון בלבד |
